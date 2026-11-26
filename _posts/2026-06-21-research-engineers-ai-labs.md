@@ -19,7 +19,7 @@ Writing training codebases is at the extreme end of this part - it's usually muc
 
 ## TPUs go brrr
 
-Racks of TPUs and GPUs are very different from a set of CPU servers. They are very expensive and scarce - no organization has too many of them. Knowing how to effectively program them is a rare and valuable skill. REs can help in writing efficient kernels, optimizing existing programs to use fewer TPUs/GPUs, and/or run faster on them. [More intelligence per compute unit](https://vorushin.github.io/resume).
+Racks of TPUs and GPUs are very different from a set of CPU servers. They are very expensive and scarce - no organization has too many of them. Knowing how to effectively program them is a rare and valuable skill. REs can help in writing efficient kernels, optimizing existing programs to use fewer TPUs/GPUs, and/or run faster on them. More intelligence per compute unit.
 
 Here one needs to learn in depth how these accelerators work, how they are connected, and the patterns for getting the most out of them during training and inference.
  
