@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111a44">
+  <meta name="theme-color" content="#0a1038">
   <meta name="color-scheme" content="dark">
   {% seo %}
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -13,17 +13,18 @@
   <link rel="stylesheet" href="/css/magic-cats.css">
   <script>
     (function () {
-      var root = document.documentElement;
-      var m = location.search.match(/[?&]lang=(en|de|ru)\b/);
-      var lang = m ? m[1] : null;
+      var root = document.documentElement, m = location.search.match(/[?&]lang=(en|de|ru)\b/), lang = m ? m[1] : null;
       if (!lang) { try { lang = localStorage.getItem('magic-cats-lang'); } catch (e) {} }
       if (lang !== 'en' && lang !== 'de' && lang !== 'ru') lang = null;
-      if (!lang) {
-        var nav = (navigator.language || 'en').toLowerCase();
-        lang = nav.indexOf('ru') === 0 ? 'ru' : nav.indexOf('de') === 0 ? 'de' : 'en';
-      }
-      root.setAttribute('data-lang', lang);
-      root.setAttribute('lang', lang);
+      if (!lang) { var nav = (navigator.language || 'en').toLowerCase(); lang = nav.indexOf('ru') === 0 ? 'ru' : nav.indexOf('de') === 0 ? 'de' : 'en'; }
+      root.setAttribute('data-lang', lang); root.setAttribute('lang', lang);
+      // the paper stage: only where there is a graphics chip to draw it, and nobody asked to save data (?plain switches it off)
+      var c = navigator.connection, ok = !(c && c.saveData) && !/[?&]plain\b/.test(location.search) && 'noModule' in document.createElement('script');
+      if (ok) { try { ok = !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) { ok = false; } }
+      if (!ok) return;
+      root.className = 'mb-live';
+      // everything the first picture needs, fetched side by side instead of one import after another
+      ('magic-cats/theatre,vendor/three.min' + ',util,audio,engine/stage,engine/shade,engine/show,engine/director,world/kit,world/sky,world/tree,world/house,world/ground,world/far,world/fx,world/props,actors/sculpt,actors/cat,actors/walker,actors/doll,actors/bundle,sets/street,spreads/spread,spreads/town'.replace(/,/g, ',magic-cats/')).split(',').forEach(function (f) { var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/js/' + f + '.js'; document.head.appendChild(l); });
     })();
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YGT4F5JNH7"></script>
@@ -34,8 +35,8 @@
     gtag('config', 'G-YGT4F5JNH7');
   </script>
 </head>
-<body data-scene="night">
+<body class="mb-body">
 {{ content }}
-{% if page.book_js %}<script src="{{ page.book_js }}" defer></script>{% endif %}
+<script type="module" src="/js/magic-cats/book.js" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>

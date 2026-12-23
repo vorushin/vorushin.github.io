@@ -28,24 +28,27 @@ sections:
       ru: "Свеча на подоконнике на фоне звёздной ночи"
     paragraphs:
       - en: >-
-          In a certain town, the evening tales are carried from house to house by magic cats. ||
-          The children there are put to bed just as they are here — by a papa or a mama, a
-          grandma or a grandpa, or a big brother or sister. || While the little ones are still
-          small, they are sung songs and told the tales that the grown-ups once read
-          themselves. || But children grow, and one day the tales that were read have all run
-          out — || and new ones have to come from somewhere, for little ones do so love a bedtime
-          tale! || At our house we lie down very, very quietly, we close our eyes, and we wait
-          for a story to come to Papa. || But in that town, the stories are brought by cats.
+          There is a town where the bedtime tales are delivered by magic cats. ||
+          Little ones there are put to bed just as they are here: by their papas
+          or mamas, their grandmas or grandpas, or their big brothers and sisters.
+          || While the children are still small, the grown-ups sing them songs and
+          tell them the tales they once read themselves. || But when the children
+          get bigger, those tales run out, || and new
+          ones have to come from somewhere, because little ones do so love a tale
+          before they fall asleep! || At our house we lie down very, very quietly,
+          close our eyes, and wait for a tale to come to Papa. || But in that
+          town, the tales are brought by cats.
         de: >-
-          Es gibt eine Stadt, da tragen Zauberkatzen die Abendmärchen aus. || Die Kinder dort
-          werden genau wie bei uns zu Bett gebracht — von Papa oder Mama, von Oma oder Opa
-          oder von den großen Geschwistern. || Solange die Kinder noch klein sind, singt man
-          ihnen Lieder vor und erzählt ihnen die Märchen, die man selbst einmal gelesen hat. ||
-          Aber die Kinder werden größer, und irgendwann sind die gelesenen Märchen einfach
-          alle — || und neue müssen ja irgendwoher kommen, denn kleine Kinder hören vor dem
-          Einschlafen doch so gern ein Märchen! || Bei uns legen wir uns meistens ganz, ganz
-          leise hin, machen die Augen zu und warten, bis eine Geschichte zu Papa kommt. || In
-          dieser Stadt aber bringen die Katzen die Märchen.
+          Es gibt eine Stadt, da tragen Zauberkatzen die Gutenachtmärchen aus. ||
+          Die Kleinen werden dort genau wie bei uns ins Bett gebracht: von Papa
+          oder Mama, von Oma oder Opa oder von den großen Geschwistern. || Solange
+          die Kinder noch klein sind, singt man ihnen Lieder vor und erzählt ihnen
+          die Märchen, die man früher einmal gelesen hat. || Aber wenn die
+          Kinder größer werden, gehen einem diese Märchen irgendwann aus,
+          || und neue müssen irgendwo herkommen, denn die Kleinen hören vor dem
+          Einschlafen doch so gern ein Märchen! || Wir legen uns meistens ganz,
+          ganz leise hin, machen die Augen zu und warten, bis ein Märchen zu Papa
+          kommt. || In dieser Stadt aber bringen die Katzen die Märchen.
         ru: >-
           В одном городе вечерние сказки разносят волшебные коты. || Там также, как и у нас,
           малышей укладывают спать папы или мамы, бабушки или дедушки, или старшие
@@ -61,42 +64,56 @@ sections:
     image_h: 536
     scene: day-yellow
     alt:
-      en: "A sunny tree by a house, a grey cat sitting above the window"
-      de: "Ein sonniger Baum an einem Haus, über dem Fenster sitzt eine graue Katze"
+      en: "A sunny tree beside a house; a grey cat sits above the window, and two yellow ears peep in from below"
+      de: "Ein sonniger Baum neben einem Haus; über dem Fenster sitzt eine graue Katze, und von unten schauen zwei gelbe Ohren herein"
       ru: "Солнечное дерево у дома, над окном сидит серый кот"
+    # the second paragraph of this section opens with another picture of the printed book (a crop of its town spread)
+    second:
+      image: town.jpg
+      image_w: 712
+      image_h: 526
+      alt:
+        en: "The town at night: a cat with two bundles on a stick and a black kitten on top of a tree, a red-haired girl at a lit window"
+        de: "Die Stadt bei Nacht: eine Katze mit zwei Bündeln am Stock und ein schwarzes Kätzchen oben auf einem Baum, ein rothaariges Mädchen am hellen Fenster"
+        ru: "Ночной город: на верхушке дерева кот с двумя узелками на палочке и чёрный котёнок, в светлом окне рыжая девочка"
     paragraphs:
       - en: >-
-          Nobody knows where the cats live. || All anyone has ever noticed is that they walk
-          along the tops of the trees. || That is why this town is so full of trees. || Before
-          anybody builds a house, they first grow trees around it, taking care that the new
-          trees join up with the other chains of trees. || For nobody wants to live in a house
-          without fairy tales.
+          Nobody knows where the cats live. || All that anyone has noticed is that
+          they walk along the tops of the trees. || And that is why there are so
+          many trees in that town. || Before people build a house anywhere, they
+          grow trees there first, and take care that these join up with the other
+          chains of trees. || Because nobody wants to live in a house without
+          tales.
         de: >-
-          Niemand weiß, wo die Katzen wohnen. || Man hat nur eines bemerkt: Sie laufen oben über
-          die Wipfel der Bäume. || Darum gibt es in dieser Stadt so viele Bäume. || Bevor dort
-          jemand ein Haus baut, pflanzt er zuerst Bäume und gibt acht, dass sie sich mit den
-          anderen Baumketten verbinden. || Denn niemand möchte in einem Haus ohne Märchen wohnen.
+          Niemand weiß, wo die Katzen wohnen. || Man hat nur bemerkt, dass sie
+          oben über die Wipfel der Bäume laufen. || Darum gibt es in dieser Stadt
+          so viele Bäume. || Bevor man dort irgendwo ein Haus baut, lässt man erst
+          Bäume wachsen und gibt acht, dass sie sich mit den anderen Baumketten
+          verbinden. || Denn niemand möchte in einem Haus ohne Märchen wohnen.
         ru: >-
           Никто не знает, где они живут. || Заметили только, что коты ходят по вершинам деревьев. ||
           Поэтому в этом городе очень много деревьев. || Прежде чем строить где-то дом, там сначала
           растят деревья, стараясь чтобы они соединились с другими цепочками деревьев. || Ведь
           никто не хочет жить в доме без сказок.
       - en: >-
-          The cats carry the tales in their teeth, each tale wrapped up in a little white
-          sheet. || The kittens help too. || When a kitten is big enough, at first it just walks
-          beside its papa cat or its mama cat — learning the way, learning how to slip in
-          through the window. || Then it begins to help with the carrying. || Papa carries two big
-          tales, and the kitten puffs along behind with one tiny little tale in its teeth. ||
-          Soon it can carry a bigger tale, then two at once — || and then, one day, it goes out
-          and delivers the tales all by itself.
+          The cats carry the tales in their teeth. Each tale is wrapped in a
+          little white sheet. || The kittens help them. || When a kitten is big
+          enough, at first it simply walks along beside its papa or its mama,
+          learning the way by heart, and learning how to go in at a window. || Then it
+          begins to help with the carrying. || Papa carries two big tales, and the
+          kitten huffs and puffs and tries its very best with one tiny little tale
+          in its teeth. || Then it carries a bigger one, then two at once, || and
+          then, one day, it delivers the tales without Papa.
         de: >-
-          Die Katzen tragen die Märchen im Maul, jedes in ein kleines weißes Laken gewickelt. ||
-          Die Kätzchen helfen mit: || Wenn ein Kätzchen groß genug ist, läuft es zuerst nur neben
-          Katzenpapa oder Katzenmama her — es merkt sich den Weg und lernt, zum Fenster
-          hereinzuschlüpfen. || Dann hilft es beim Tragen. || Papa trägt zwei große Märchen, und das
-          Kätzchen schnauft und müht sich mit einem winzig kleinen Märchen im Maul. || Bald trägt
-          es ein größeres Märchen, dann gleich zwei auf einmal — || und eines Tages trägt es die
-          Märchen ganz allein aus.
+          Die Katzen tragen die Märchen zwischen den Zähnen. Jedes Märchen ist in
+          ein kleines weißes Laken gewickelt. || Die Kätzchen helfen ihnen dabei.
+          || Wenn sie größer werden, laufen sie zuerst einfach neben Katzenpapa
+          oder Katzenmama her, merken sich den Weg und lernen, wie man zum Fenster
+          hineinkommt. || Dann helfen sie schon beim Tragen. || Papa trägt zwei
+          große Märchen, und das Kätzchen schnauft und gibt sich alle Mühe mit
+          einem winzig kleinen Märchen zwischen den Zähnen. || Dann schleppt es
+          schon ein größeres Märchen, dann sogar zwei auf einmal, || und eines
+          Tages trägt es die Märchen ganz ohne Papa aus.
         ru: >-
           Коты носят сказки в зубах. Сказки завернуты в маленькие белые простынки. || Котам
           помогают котята - || когда они подрастают, то сначала ходят с папой-котом или
@@ -116,27 +133,31 @@ sections:
       ru: "Лунный луч льётся в окно домика"
     paragraphs:
       - en: >-
-          Everyone is glad when the cats come, and everyone puts out a treat for them. || These
-          magic cats do not eat mice or little birds — for them, people gather moon milk. || On
-          full-moon nights, when the moon shines her very brightest, people set out little
-          white saucers in the moonlight. || The moon pours her light into them, || and early in the
-          morning, before the sun is up, the saucers are carried indoors and kept in a dark
-          room. || Then in the evening, just before bed, you put your saucer of moon milk out on
-          the windowsill. || And when the cat has handed over its little bundle with the tale
-          inside, it pads across to the saucer and drinks up the moon milk. || If a cat comes
-          with its kitten, the kitten usually gets to the milk first — and papa or mama laps
-          up whatever is left.
+          Everyone is very glad to see the cats, and there is always a treat for
+          them. || These magic cats don’t eat mice or little birds. People gather
+          moon milk especially for them. || When the moon is full and shines as
+          brightly as she can, people carry out white saucers and set them in the
+          moonlight. || The moon pours her light into them, || and early in the
+          morning, before the sun comes up, the saucers have to be brought inside
+          and put in a dark room. || And in the evening, before you get into bed,
+          you put a saucer of moon milk on the windowsill. || Then the cat, once
+          it has handed over the bundle with the tale in it, goes up to the saucer
+          and drinks the moon milk. || When a cat comes together with its kitten,
+          the kitten usually gets to the milk first, and Papa or Mama finishes
+          whatever is left.
         de: >-
-          Alle freuen sich, wenn die Katzen kommen, und alle stellen ihnen etwas Gutes hin. ||
-          Diese Zauberkatzen fressen nämlich keine Mäuse und keine Vögelchen — für sie sammelt
-          man Mondmilch. || In den Vollmondnächten, wenn der Mond ganz hell scheint, stellen die
-          Leute kleine weiße Schälchen ins Mondlicht hinaus. || Der Mond gießt sein Licht hinein, ||
-          und früh am Morgen, noch ehe die Sonne aufgeht, holt man die Schälchen herein und
-          stellt sie in ein dunkles Zimmer. || Und abends, kurz vor dem Schlafengehen, stellt man
-          sein Schälchen mit Mondmilch aufs Fensterbrett. || Wenn die Katze dann ihr Bündelchen
-          mit dem Märchen abgegeben hat, tapst sie zum Schälchen hinüber und trinkt die
-          Mondmilch. || Kommt eine Katze mit ihrem Kätzchen, dann darf das Kätzchen meistens
-          zuerst trinken — und Papa oder Mama schlecken auf, was übrig bleibt.
+          Alle freuen sich sehr über die Katzen, und es gibt immer etwas Gutes für
+          sie. || Diese Zauberkatzen fressen keine Mäuse und keine Vögelchen.
+          Extra für sie sammelt man Mondmilch. || Bei Vollmond, wenn der Mond
+          ganz, ganz hell scheint, tragen die Leute weiße Schälchen hinaus und
+          stellen sie ins Mondlicht. || Der Mond gießt sein Licht hinein, || und
+          früh am Morgen, noch bevor die Sonne aufgeht, muss man die Schälchen
+          hereinholen und in ein dunkles Zimmer stellen. || Und abends, bevor man
+          sich ins Bett legt, stellt man ein Schälchen mit Mondmilch aufs
+          Fensterbrett. || Wenn die Katze dann das Bündel mit dem Märchen
+          abgegeben hat, geht sie zum Schälchen und trinkt die Mondmilch. || Kommt
+          eine Katze zusammen mit ihrem Kätzchen, dann ist das Kätzchen meistens
+          zuerst an der Milch, und Papa oder Mama trinken aus, was übrig bleibt.
         ru: >-
           Котам очень рады и их угощают. || Эти волшебные коты не едят мышек или птичек. Специально
           для них собирают лунное молоко. || В полнолуние, когда луна светит ярко-ярко, люди
@@ -158,23 +179,26 @@ sections:
       ru: "Два больших дерева: гамак, читающий мальчик и сумки с книгами на ветках"
     paragraphs:
       - en: >-
-          In that town, people love their trees dearly. || Along the great tree streets the old
-          trees have had years and years to grow, and they have grown enormously tall and
-          wonderfully wide. || People love to sling hammocks up there and sleep sweetly in them, ||
-          and in some of the trees there are little libraries — bags full of books hanging
-          from the branches, just right for reading once you have climbed up. || All sorts of
-          beautiful birds live in the trees, and they live very happily, because the magic
-          cats never hunt them. || They love to flutter down to the people who sit reading in the
-          branches, and the people feed them biscuits and bread.
+          In that town, people love trees very much. || And since the old trees on
+          the main tree streets have been there for so many years, they have had
+          time to grow as tall as tall can be, and as wide as wide can be. ||
+          People like to hang hammocks in them and sleep there sweetly, || and
+          some of the trees are turned into libraries: bags of books are hung up
+          in them, just right for reading once you have climbed onto a branch. ||
+          All sorts of beautiful birds live in the trees. And since the magic cats
+          don’t hunt them, they live very happily. || They like to fly over to the
+          people who are reading in the trees, and the people feed them biscuits
+          or bread.
         de: >-
-          In dieser Stadt hat man die Bäume sehr lieb. || In den großen Baumstraßen stehen die
-          alten Bäume schon viele, viele Jahre, und so sind sie riesig hoch und mächtig breit
-          geworden. || Dort hängt man gern Hängematten auf und schläft süß darin, || und in manchen
-          Bäumen sind kleine Bibliotheken eingerichtet — an den Ästen hängen Taschen voller
-          Bücher, gerade recht zum Lesen, wenn man hinaufgeklettert ist. || In den Bäumen wohnen
-          allerlei schöne Vögel, und es geht ihnen prächtig, denn die Zauberkatzen jagen sie
-          nicht. || Am liebsten fliegen sie zu den Menschen hinüber, die oben in den Zweigen
-          lesen, und die füttern sie mit Keksen und Brot.
+          In dieser Stadt hat man die Bäume sehr lieb. || Und weil die alten Bäume
+          in den großen Baumstraßen schon so viele Jahre dort stehen, konnten sie
+          riesenhoch und riesenbreit werden. || Man hängt gern Hängematten darin
+          auf und schläft dort ganz süß, || und in manchen Bäumen gibt es
+          Bibliotheken: Da hängen Taschen mit Büchern, und man klettert auf einen
+          Ast und liest ganz bequem. || In den Bäumen wohnen allerlei schöne
+          Vögel. Und weil die Zauberkatzen sie nicht jagen, geht es ihnen sehr
+          gut. || Sie fliegen gern zu den Leuten, die in den Bäumen lesen, und
+          werden von ihnen mit Keksen oder Brot gefüttert.
         ru: >-
           В этом городе очень любят деревья. || А поскольку на главных деревьевых улицах старым
           деревьям много лет, то они успели вырости высоченными и широченными. || На них любят
@@ -195,30 +219,33 @@ sections:
       ru: "Белый телёнок в высокой сиреневой траве под звёздами"
     paragraphs:
       - en: >-
-          And when the children have grown a little, the magic cats begin to bring the tales
-          to them. || So the children learn to read the tales and to tell them all by themselves. ||
-          And they learn to make up their own — or, truer still, they learn to see them, to
-          notice them. || For the magic worlds of the fairy tales are always all around us; you
-          only have to learn to notice them. || And whoever discovers those worlds begins to
-          dream of them at night. || A child falls asleep, and the tale comes into the dream —
-          or, truer still, the child slips right into the tale itself. || And that is so
-          wonderful that many children come to love going to sleep. || Daytime is lovely, of
-          course — you can be with Papa and Mama, and find out new things, and play with your
-          brothers and sisters and the other children on the playground. || But at night — at
-          night you can find yourself in a whole new magic fairy-tale world!
+          And when the children grow older, the magic cats bring the tales straight
+          to them. || And so the little ones learn to
+          read tales and to tell them all by themselves. || And they learn to make
+          them up. Or rather, they learn to see them, to notice them. || Because
+          the magic worlds of the tales are always around us. We only have to
+          learn to notice them. || And whoever discovers those worlds begins to
+          dream about them. || A child falls asleep, and the tale comes in a
+          dream. Or rather, it is the child who steps into the tale. || And that
+          is so wonderful that many children come to love sleeping. || Daytime is
+          lovely too, of course: you can be friends with Papa and Mama, learn
+          something new, and play with your brothers and sisters and the other
+          children on the playground. || But at night you can find your way into a
+          whole new world, a magic fairy-tale world!
         de: >-
-          Und wenn die Kinder groß geworden sind, bringen die Zauberkatzen die Märchen ihnen
-          selbst. || So lernen die Kinder, die Märchen selber zu lesen und zu erzählen. || Und sie
-          lernen, sich eigene Märchen auszudenken — nein, eigentlich lernen sie, die Märchen
-          zu sehen, sie zu bemerken. || Denn die Zauberwelten der Märchen sind ja immer um uns
-          herum, man muss nur lernen, sie zu bemerken. || Und wer diese Welten einmal entdeckt
-          hat, dem erscheinen sie nachts im Traum. || Das Kind schläft ein, und das Märchen kommt
-          zu ihm in den Traum — nein, eigentlich schlüpft das Kind selbst mitten ins Märchen
-          hinein. || Und das ist so wunderschön, dass viele Kinder das Schlafengehen richtig lieb
-          gewinnen. || Der Tag ist natürlich herrlich — da kann man mit Papa und Mama zusammen
-          sein, Neues entdecken und mit den Geschwistern und den anderen Kindern auf dem
-          Spielplatz spielen. || Aber nachts — nachts kann man in eine ganz neue Märchenwelt
-          hineingeraten!
+          Und wenn die Kinder größer werden, bringen die Zauberkatzen die Märchen
+          direkt zu ihnen. || Und so lernen die Kleinen, selbst Märchen zu lesen
+          und zu erzählen. || Und sie lernen, sich Märchen auszudenken. Oder
+          eigentlich lernen sie, sie zu sehen, sie zu bemerken. || Denn die
+          Zauberwelten der Märchen sind immer um uns herum. Man muss nur lernen,
+          sie zu bemerken. || Und wer diese Welten entdeckt, der fängt an, von
+          ihnen zu träumen. || Das Kind schläft ein, und das Märchen kommt zu ihm
+          in den Traum. Oder eigentlich gerät das Kind selbst ins Märchen hinein.
+          || Und das ist so wunderbar, dass viele Kinder anfangen, das Schlafen
+          richtig zu lieben. || Am Tag ist es natürlich auch sehr schön: Man kann
+          mit Papa und Mama gut Freund sein, etwas Neues lernen und mit den
+          Geschwistern und den anderen Kindern auf dem Spielplatz spielen. || Aber
+          nachts, da kann man in eine ganz neue, zauberhafte Märchenwelt geraten!
         ru: >-
           А когда дети подрастают, то волшебные коты приносят сказки им самим. || И малыши учатся
           читать и рассказывать сказки сами. || И учатся их придумывать. Точнее даже, учатся их
@@ -241,24 +268,27 @@ sections:
       ru: "Звёздная ночь над садом, в траве спит кот, в небе — нарисованные мелом облака"
     paragraphs:
       - en: >-
-          You might dream of a world where everything is covered with water, and the people
-          live in tall, round towers. || Tall — because the towers must be dug deep, deep into
-          the ground beneath the water, so that the waves cannot sweep them away. || Round — so
-          that the wind cannot tip them over. || Between the towers ropes are stretched, and
-          along the ropes you can ride from tower to tower. || In one tower the rope is fastened
-          up high, and in the next one lower down, so you go sliding along splendidly fast. ||
-          Everyone has a special belt to lay over the rope — and away you roll! || That is how
-          people go visiting, and go to school, and simply go out for a ride.
+          You might dream of a world where everything is covered with water, and
+          people live in very tall, round towers. || Very tall, because they have
+          to be dug deep into the ground under the water, so that the waves don’t
+          carry them away. || Round, so that the wind doesn’t knock them over. ||
+          Ropes are stretched between the towers, and you can ride along them from
+          one tower to the next. || On one tower the rope is fastened higher up,
+          and on the other one lower down, and that is why you can go so fast. ||
+          Everybody has a special belt: you lay it over the rope, and away you go.
+          || That is how people go visiting, how they go to school, and how they
+          go out just for fun.
         de: >-
-          Vielleicht träumt man von einer Welt, in der alles mit Wasser bedeckt ist und die
-          Menschen in riesenhohen, runden Türmen wohnen. || Hoch müssen die Türme sein, weil man
-          sie tief, tief in den Grund unter dem Wasser eingraben muss, damit die Wellen sie
-          nicht fortreißen. || Und rund müssen sie sein, damit der Wind sie nicht umwirft. ||
-          Zwischen den Türmen sind Seile gespannt, und an den Seilen kann man von Turm zu Turm
-          fahren. || In dem einen Turm ist das Seil weiter oben festgemacht und im nächsten
-          weiter unten, und darum saust man herrlich schnell hinüber. || Jeder hat einen
-          besonderen Gurt: Man legt ihn übers Seil — und los geht die Fahrt! || So fährt man zu
-          Besuch, so fährt man zur Schule, und manchmal fährt man auch einfach nur so.
+          Man kann von einer Welt träumen, in der alles mit Wasser bedeckt ist und
+          die Menschen in riesenhohen, runden Türmen wohnen. || Riesenhoch, weil
+          man sie tief in den Grund unter dem Wasser eingraben muss, damit die
+          Wellen sie nicht forttragen. || Rund, damit der Wind sie nicht umwirft.
+          || Und zwischen den Türmen sind Seile gespannt, an denen man von Turm zu
+          Turm fahren kann. || An einem Turm ist das Seil weiter oben festgemacht,
+          am anderen weiter unten, und darum saust man so schnell hinüber. ||
+          Jeder hat einen besonderen Gurt: Den legt man über das Seil, und schon
+          rollt man los. || So geht man zu Besuch und in die Schule, und manchmal
+          geht man auch einfach nur so spazieren.
         ru: >-
           Может присниться мир, в котором все покрыто водой, а люди живут в высоченных круглых
           башнях. || Высоченных - потому что их нужно глубоко закапывать в землю под водой, чтобы
@@ -268,19 +298,20 @@ sections:
           есть специальный ремень, который можно положить на веревку и катиться. || Так ходят в
           гости, в школу и просто гуляют.
       - en: >-
-          And someone else might dream of a world where people live on the clouds. || Life there
-          is never dull: whenever your cloud rains itself out, you have to move house again. ||
-          That is why everybody there loves the places where the sea meets the mountains best
-          of all, for there the clouds go wandering to and fro all day long — || in from the sea
-          to the shore in the morning, and out from the shore to sea again in the evening. || And
-          the views there are simply wonderful!
+          And somebody else dreams of a world where people live on the clouds. ||
+          Life there is never dull: you are always having to move house, because
+          the clouds keep raining themselves out. || That is why people there are
+          fond of places with sea and mountains, for there the clouds are always
+          strolling back and forth: || in the morning from the sea to the shore,
+          and in the evening from the shore to the sea. || And the views are
+          beautiful, too!
         de: >-
-          Und mancher träumt von einer Welt, in der die Menschen auf den Wolken wohnen. ||
-          Langweilig wird es dort nie: Immer wenn sich die eigene Wolke abgeregnet hat, muss
-          man wieder umziehen. || Darum mögen dort alle die Gegenden am liebsten, wo das Meer auf
-          die Berge trifft, denn da wandern die Wolken den ganzen Tag hin und her — || morgens
-          vom Meer ans Ufer und abends vom Ufer wieder aufs Meer hinaus. || Und erst die
-          Aussicht! Die ist dort einfach wunderschön.
+          Und jemand anders träumt von einer Welt, in der die Menschen auf den
+          Wolken wohnen. || Das Leben ist dort nie langweilig: Ständig muss man
+          umziehen, weil sich die Wolken ausregnen. || Darum mag man dort die
+          Gegenden, wo es Meer und Berge gibt, denn da spazieren die Wolken
+          dauernd hin und her: || morgens vom Meer ans Ufer und abends vom Ufer
+          aufs Meer. || Und eine wunderschöne Aussicht hat man dort auch!
         ru: >-
           А кому-то снится мир, где люди живут на облаках. || Это нескучная жизнь, нужно постоянно
           куда-то переезжать, когда облака выливаются дождем. || Поэтому там любят районы, где
@@ -298,23 +329,24 @@ sections:
       ru: "Ангел с облачно-голубыми волосами и закрытыми глазами, рядом птичка"
     paragraphs:
       - en: >-
-          And I have also heard that some children dream of the world of the magic cats
-          themselves. || There the cats walk on their hind legs, and live in little houses, and
-          know how to talk. || And they have a library there — no, not a library at all, but a
-          magic garden of fairy tales. || In that garden the tales grow on magic trees. || Some
-          tales grow for hundreds of years, and they are picked only on the most special days
-          of all; || others are picked the moment they ripen. || Gardener cats walk among the trees
-          and look after them — || and the most skilful gardener cats of all can even dream up
-          whole new trees.
+          And I have also heard that some children dream of the world of the magic
+          cats. || There the cats walk on their hind legs, live in little houses,
+          and can talk. || And they have a library. Or rather, not a library at
+          all, but a magic garden of tales. || There, on magic trees, grow the
+          tales. || Some tales grow for hundreds of years, and they are picked
+          only on the most special occasions, || and some are picked as soon as
+          they are ripe. || Gardener cats walk about there, looking after the
+          trees, || and the most experienced of them can even make up new trees.
         de: >-
-          Und ich habe auch gehört, dass manche Kinder von der Welt der Zauberkatzen selbst
-          träumen. || Dort gehen die Katzen auf den Hinterbeinen, wohnen in kleinen Häusern und
-          können sprechen. || Und sie haben eine Bibliothek — nein, eigentlich gar keine
-          Bibliothek, sondern einen Zaubergarten der Märchen. || Dort wachsen die Märchen auf
-          Zauberbäumen. || Manche Märchen wachsen hunderte von Jahren, und die pflückt man nur zu
-          ganz, ganz besonderen Anlässen; || andere pflückt man, sobald sie reif sind. || Durch den
-          Garten gehen Katzengärtner und pflegen die Bäume — || und die allergeschicktesten von
-          ihnen können sich sogar ganz neue Bäume ausdenken.
+          Und dann habe ich noch gehört, dass manche Kinder von der Welt der
+          Zauberkatzen träumen. || Dort gehen die Katzen auf den Hinterbeinen,
+          wohnen in kleinen Häuschen und können sprechen. || Und sie haben eine
+          Bibliothek. Oder eigentlich gar keine Bibliothek, sondern einen
+          Zaubergarten voller Märchen. || Dort wachsen auf Zauberbäumen die
+          Märchen. || Manche Märchen wachsen viele hundert Jahre, und man pflückt
+          sie nur zu ganz besonderen Anlässen, || und manche pflückt man, sobald
+          sie reif sind. || Dort gehen Gärtnerkatzen herum und kümmern sich um die
+          Bäume, || und die erfahrensten können sich sogar neue Bäume ausdenken.
         ru: >-
           А еще я слышал, что некоторым деткам снится мир волшебных котов. || Они там ходят на
           задних лапах, живут в домиках и умеют разговаривать. || А еще у них есть библиотека,
@@ -330,28 +362,25 @@ afterword:
     ru: "Об этой книжке"
   paragraphs:
     - en: >-
-        This story was born at bedtime in 2012 — I made it up for our daughters, Eva and
-        Marta, as I was putting them to sleep, and later I posted it on Facebook.
+        This story came about in 2012, at bedtime. I made it up for our daughters Eva and Marta as I
+        was putting them to sleep, and later posted it on Facebook.
       de: >-
-        Diese Geschichte ist 2012 beim Zubettbringen entstanden — ich habe sie mir für unsere
-        Töchter Eva und Marta ausgedacht, während ich sie schlafen legte, und später habe ich
-        sie auf Facebook gestellt.
+        Diese Geschichte ist 2012 vor dem Einschlafen entstanden. Ich habe sie mir für unsere Töchter
+        Eva und Marta ausgedacht, als ich sie ins Bett brachte, und später auf Facebook gestellt.
       ru: >-
         Эта история появилась в 2012 году, перед сном — я придумывал её для наших дочек Евы и
         Марты, когда укладывал их спать, а потом опубликовал в фейсбуке.
     - en: >-
-        Our friend Inese Mecinska read it there and, all on her own, drew pictures for
-        it. My wife Iana then asked her to draw a few more, and together they turned the
-        story into a real book — a tiny edition of ten or twenty copies for family and
-        friends. Many years later, the little book has found its way onto this page — so that
-        the magic cats can carry it a little further still.
+        Our friend Inese Mecinska read it there and, without anyone asking, drew pictures for it. My wife
+        Iana asked her to draw a few more, and together they turned the story into a real book: a
+        tiny print run, ten or twenty copies, for family and friends. Many years later the book has
+        found its way to this page as well, so that the magic cats can carry it a little further.
       de: >-
-        Unsere Freundin Inese Mecinska hat sie dort gelesen und ganz von sich aus Bilder
-        dazu gezeichnet. Meine Frau Iana bat sie dann, noch ein paar Bilder dazuzumalen, und
-        gemeinsam machten die beiden aus der Geschichte ein richtiges Buch — eine winzige
-        Auflage von etwa zehn bis zwanzig Exemplaren für Familie und Freunde. Viele Jahre
-        später hat das Büchlein nun auch den Weg auf diese Seite gefunden — damit die
-        Zauberkatzen es noch ein Stückchen weitertragen können.
+        Unsere Freundin Inese Mecinska hat sie dort gelesen und ganz von sich aus Bilder dazu
+        gezeichnet. Meine Frau Iana bat sie, noch ein paar mehr zu malen, und gemeinsam machten die
+        beiden aus der Geschichte ein richtiges Buch: eine winzige Auflage, zehn oder zwanzig
+        Exemplare, für Familie und Freunde. Viele Jahre später ist das Büchlein nun auch auf dieser
+        Seite angekommen, damit die Zauberkatzen es noch ein bisschen weitertragen.
       ru: >-
         Наша подруга Инесса Мечинская прочитала её там и сама нарисовала к ней иллюстрации.
         Моя жена Яна попросила её дорисовать ещё, и вместе они превратили историю в настоящую

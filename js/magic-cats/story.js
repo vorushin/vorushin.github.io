@@ -8,33 +8,21 @@ import { rng } from './util.js';
 
 export const LANGS = ['en', 'de', 'ru'];
 
-// Interface strings (story text is never here — only chrome and gesture hints).
+// Interface strings (the story's own text is never here).
 export const UI = {
-  begin: { en: 'Begin', de: 'Los geht’s', ru: 'Начать' },
-  resume: { en: 'Continue', de: 'Weiter', ru: 'Продолжить' },
-  restart: { en: 'Start over', de: 'Von vorn', ru: 'Сначала' },
-  book: { en: 'Read the book', de: 'Das Buch lesen', ru: 'Читать книжку' },
-  full: { en: 'Full screen', de: 'Vollbild', ru: 'На весь экран' },
-  language: { en: 'Language', de: 'Sprache', ru: 'Язык' },
-  again: { en: 'Play again', de: 'Noch einmal', ru: 'Ещё раз' },
-  theEnd: { en: 'Good night', de: 'Gute Nacht', ru: 'Спокойной ночи' },
-  delivered: { en: 'All the tales are delivered.', de: 'Alle Märchen sind ausgetragen.', ru: 'Все сказки разнесены.' },
-  home: { en: 'Back to the start', de: 'Zum Anfang', ru: 'В начало' },
-  goOn: { en: 'Tap to go on', de: 'Tippe, dann geht es weiter', ru: 'Нажми — и читаем дальше' },
   sound: { en: 'Sound', de: 'Ton', ru: 'Звук' },
   speak: { en: 'Read aloud', de: 'Vorlesen', ru: 'Читать вслух' },
+  full: { en: 'Full screen', de: 'Vollbild', ru: 'На весь экран' },
+  home: { en: 'Back to the town', de: 'Zurück in die Stadt', ru: 'Обратно в город' },
+  book: { en: 'Read the book', de: 'Das Buch lesen', ru: 'Читать книжку' },
   autoOff: { en: 'Let the story play by itself', de: 'Die Geschichte von selbst spielen lassen', ru: 'Пусть сказка идёт сама' },
-  autoOn: { en: 'The story is playing by itself — tap to play it yourself', de: 'Die Geschichte spielt von selbst — tippe, um selbst zu spielen', ru: 'Сказка идёт сама — нажми, чтобы играть самому' },
-  tales: { en: 'Tales', de: 'Märchen', ru: 'Сказки' },
-  intro: {
-    en: 'A bedtime story to play. Touch, hold and drag — the cats will show you how.',
-    de: 'Eine Gutenachtgeschichte zum Spielen. Tippen, halten, ziehen — die Katzen zeigen dir, wie.',
-    ru: 'Сказка на ночь, в которую можно играть. Нажимай, держи, тяни — коты покажут как.'
-  },
+  autoOn: { en: 'The story is playing by itself. Touch to play', de: 'Die Geschichte spielt von selbst. Tippe, um mitzuspielen', ru: 'Сказка идёт сама. Нажми, чтобы играть' },
+  move: { en: 'Hold a finger where you want to go', de: 'Halte den Finger dorthin, wohin du willst', ru: 'Держи палец там, куда хочешь идти' },
+  moveKeys: { en: 'Arrow keys, or hold the mouse where you want to go', de: 'Pfeiltasten, oder halte die Maus dorthin, wohin du willst', ru: 'Стрелки, или держи мышку там, куда хочешь идти' },
   scenes: [
     { en: '', de: '', ru: '' },
     { en: 'Evening', de: 'Abend', ru: 'Вечер' },
-    { en: 'The treetop road', de: 'Der Wipfelweg', ru: 'Дорога по вершинам' },
+    { en: 'The treetop road', de: 'Der Weg über die Wipfel', ru: 'Дорога по вершинам' },
     { en: 'The kitten', de: 'Das Kätzchen', ru: 'Котёнок' },
     { en: 'Moon milk', de: 'Mondmilch', ru: 'Лунное молоко' },
     { en: 'The tree library', de: 'Die Baumbibliothek', ru: 'Библиотека на дереве' },
@@ -44,6 +32,8 @@ export const UI = {
     { en: 'The garden of tales', de: 'Der Garten der Märchen', ru: 'Сад сказок' }
   ]
 };
+// the painting each chapter opens with (img/magic-cats/)
+export const CURTAINS = ['', 'candle.webp', 'summer-tree.webp', 'town.jpg', 'moon-milk.jpg', 'tree-library.webp', 'lavender-calf.webp', 'night-garden.webp', 'night-garden.webp', 'angel.webp'];
 
 // Voices that read a story well, by language, best first (names as the systems report them);
 // the novelty and "eloquence" voices some systems list alongside are avoided.
@@ -57,10 +47,11 @@ const NOT_FOR_STORIES = /albert|bad news|bahh|bells|boing|bubbles|cellos|good ne
 export class Story {
   constructor(data, els) {
     this.data = data;                    // {langs, title, byline, scenes: [{id, beats: {en: [...], de: [...], ru: [...]}}]}
-    this.el = els.caption; this.paper = els.paper; this.text = els.text; this.moreEl = els.more; this.hintEl = els.hint;
+    this.el = els.caption; this.paper = els.paper; this.text = els.text; this.hintEl = els.hint;
     this.lang = document.documentElement.getAttribute('data-lang') || 'en';
     this.cur = null;                     // {scene, i}
     this.shownAt = 0; this.minRead = 0;  // ms
+    this.clock = null;                   // the show whose clock measures the reading (null: the wall clock)
     this.fast = false;
     this.readK = 1;                      // reading-time multiplier (longer while the story plays by itself)
     this._hint = null;
@@ -79,6 +70,11 @@ export class Story {
   beat(scene, i, lang) { const s = this.data.scenes[scene - 1]; return s ? (s.beats[lang || this.lang][i] || '') : ''; }
   t(obj) { return typeof obj === 'string' ? obj : (obj && (obj[this.lang] || obj.en)) || ''; }
 
+  // whoever has finished reading may go on (a tap on the paper, the space key)
+  skip() { this._skip = true; this.minRead = 0; this.hush(); }
+  now() { return this.clock ? this.clock.t * 1000 : performance.now(); }
+  // is the beat on the paper still being read?
+  reading() { return !!this.cur && (this.speaking || this.now() < this.shownAt + this.minRead * this.readK); }
   // Show beat i of scene. `sc` (the Scene) lets the waits run on the scene clock so they abort cleanly.
   // Calls are queued: every beat gets its turn on the paper (and its reading time) even when a
   // script fires several without awaiting them — a beat is never dropped.
@@ -90,26 +86,28 @@ export class Story {
     return p;
   }
   async _show(scene, i, o, sc, epoch) {
-    const wait = (ms) => (sc ? sc.wait(ms / 1000) : new Promise((r) => setTimeout(r, ms)));
+    if (sc) this.clock = sc; const wait = (ms) => (sc ? sc.wait(ms / 1000) : new Promise((r) => setTimeout(r, ms)));
     if (this.cur && !o.now && !this.fast) {
-      const left = this.shownAt + this.minRead * this.readK - performance.now();
+      const left = this.shownAt + this.minRead * this.readK - this.now();
       if (left > 0) await wait(left);
       for (let k = 0; this.speaking && k < 300; k++) await wait(100);        // the voice finishes its sentence first
     }
-    if (this.cur) { this.paper.classList.remove('mcp-in'); await wait(this.fast ? 10 : 170); }
+    if (this.cur) { this.paper.classList.remove('mc-in'); await wait(this.fast ? 10 : 170); }
     if (epoch !== this._epoch) return;
     this.cur = { scene, i };
     this.el.hidden = false;                              // visible before it is measured (the paper is still faded out)
     const words = this._render();
     this._cut(scene * 131 + i * 17);
     void this.paper.offsetWidth;
-    this.paper.classList.add('mcp-in');
+    this.paper.classList.add('mc-in');
     if (this.onShow) this.onShow();
     if (this.voiceOn && !this.fast) this.speak(this.beat(scene, i));
     const reveal = this.fast ? 10 : Math.min(2200, 260 + words * 62);
-    this.shownAt = performance.now();
-    this.minRead = this.fast ? 0 : Math.min(9000, reveal + 600 + words * 260);   // long enough to read aloud
-    await wait(o.block === false ? 0 : reveal);
+    this.shownAt = this.now();
+    this.minRead = this.fast ? 0 : Math.min(9000, reveal + 500 + words * 235);   // long enough to read aloud
+    // resolves when the words have been read (o.wait: false → as soon as they are there)
+    this._skip = false; if (o.wait === false) return; const t1 = this.now() + Math.max(reveal, this.minRead * this.readK * (o.k === undefined ? 0.8 : o.k));
+    while (!this._skip && epoch === this._epoch && (this.now() < t1 || this.speaking)) await wait(60);
   }
   _render() {
     if (!this.cur) return 0;
@@ -122,7 +120,7 @@ export class Story {
     words.forEach((w, k) => {
       if (prev && /^[—–-]$/.test(w)) { prev.textContent += ' ' + w; return; }   // a dash stays with the word before it, never starts a line
       const s = document.createElement('span');
-      s.className = 'mcp-w';
+      s.className = 'mc-w';
       s.style.animationDelay = (this.fast ? 0 : Math.round(120 + k * step)) + 'ms';
       s.textContent = w;
       if (prev) this.text.appendChild(document.createTextNode(' '));
@@ -208,18 +206,17 @@ export class Story {
   clear() {
     this.hush();
     this._epoch++; this._chain = Promise.resolve();
-    this.cur = null; this.minRead = 0;
-    this.paper.classList.remove('mcp-in');
-    this.more(false); this.hint(null);
+    this.cur = null; this.minRead = 0; this.clock = null;
+    this.paper.classList.remove('mc-in');
+    this.hint(null);
   }
-  more(on) { this.moreEl.classList.toggle('mcp-on', !!on); }
   // hint: {en, de, ru} | string | null
   hint(h) {
     const s = h ? this.t(h) : '';
     this._hint = h || null;
-    if (s === this.hintEl.textContent && this.hintEl.classList.contains('mcp-on') === !!h) return;   // a live region is only touched when the words change
+    if (s === this.hintEl.textContent && this.hintEl.classList.contains('mc-on') === !!h) return;   // a live region is only touched when the words change
     this.hintEl.textContent = s;
-    this.hintEl.classList.toggle('mcp-on', !!h);
+    this.hintEl.classList.toggle('mc-on', !!h);
   }
   // the screen changed shape: the caption on it is measured again
   refit() { if (this.cur) this._fit(); }

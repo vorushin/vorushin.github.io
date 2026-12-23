@@ -1,7 +1,7 @@
 ---
 layout: null
-title: "Play: The Magic Cats Who Deliver Fairy Tales — an interactive bedtime story"
-description: "Walk the treetops with the magic cats: light the candle, grow the trees, pour moon milk, ride the ropes between the towers and pick a tale in the garden. A bedtime story to play, in English, German and Russian."
+title: "Play: The Magic Cats Who Deliver Fairy Tales — a bedtime story to play"
+description: "Be a magic cat: run along the treetops of a paper town at night, carry glowing bundles of tales in your teeth and hand them in at the windows. A bedtime story to play, in English, German and Russian."
 permalink: /books/magic-cats/play
 image: /img/magic-cats/play-card.jpg
 ---
@@ -11,7 +11,7 @@ image: /img/magic-cats/play-card.jpg
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1038">
+  <meta name="theme-color" content="#0a1038">
   <meta name="color-scheme" content="dark">
   {% seo %}
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -19,28 +19,18 @@ image: /img/magic-cats/play-card.jpg
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="stylesheet" href="/css/magic-cats-fonts.css">
   <link rel="stylesheet" href="/css/magic-cats-play.css">
-  {%- comment %} the shell and the title scene, fetched side by side instead of one import after another; the title's
-      own modules only when the game starts on the title (a ?scene= link skips it, and WebKit warns about unused preloads) {% endcomment %}
-  {%- assign mods = "main,util,view,input,audio,story,scene,paint,actors" | split: "," %}
+  {%- comment %} fetched side by side instead of one import after another {% endcomment %}
+  <link rel="modulepreload" href="/js/vendor/three.min.js">
+  {%- assign mods = "play,util,story,tales,audio,engine/stage,engine/shade,engine/show,engine/director,engine/pointer,world/kit,world/sky,world/tree,world/house,world/ground,world/far,world/fx,world/props,actors/sculpt,actors/cat,actors/walker,actors/doll,actors/bundle,sets/street,chapters/chapter,chapters/title" | split: "," %}
   {% for m in mods %}<link rel="modulepreload" href="/js/magic-cats/{{ m }}.js">
   {% endfor -%}
   <script>
-    if (!/[?&]scene=/.test(location.search)) ['props', 'leap', 'street', 'scenes/title'].forEach(function (m) {
-      var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/js/magic-cats/' + m + '.js'; document.head.appendChild(l);
-    });
-  </script>
-  <script>
     (function () {
-      var m = location.search.match(/[?&]lang=(en|de|ru)\b/);
-      var lang = m ? m[1] : null;
+      var m = location.search.match(/[?&]lang=(en|de|ru)\b/), lang = m ? m[1] : null;
       if (!lang) { try { lang = localStorage.getItem('magic-cats-lang'); } catch (e) {} }
       if (lang !== 'en' && lang !== 'de' && lang !== 'ru') lang = null;
-      if (!lang) {
-        var nav = (navigator.language || 'en').toLowerCase();
-        lang = nav.indexOf('ru') === 0 ? 'ru' : nav.indexOf('de') === 0 ? 'de' : 'en';
-      }
-      document.documentElement.setAttribute('data-lang', lang);
-      document.documentElement.setAttribute('lang', lang);
+      if (!lang) { var nav = (navigator.language || 'en').toLowerCase(); lang = nav.indexOf('ru') === 0 ? 'ru' : nav.indexOf('de') === 0 ? 'de' : 'en'; }
+      document.documentElement.setAttribute('data-lang', lang); document.documentElement.setAttribute('lang', lang);
     })();
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YGT4F5JNH7"></script>
@@ -51,106 +41,65 @@ image: /img/magic-cats/play-card.jpg
     gtag('config', 'G-YGT4F5JNH7');
   </script>
 </head>
-<body class="mcp-body">
-<div class="mcp-stage" id="mcp-stage">
-  <canvas id="mcp-canvas"></canvas>
-  <div class="mcp-grain" id="mcp-grain" aria-hidden="true"></div>
-  <div class="mcp-vignette" aria-hidden="true"></div>
+<body class="mc-body">
+<main class="mc-stage" id="mc-stage">
+  <canvas id="mc-canvas"></canvas>
 
-  <nav class="mcp-top" id="mcp-top">
-    <a class="mcp-ic" id="mcp-back" href="/books/magic-cats" aria-label="Read the book · Das Buch lesen · Читать книжку" title="Read the book · Das Buch lesen · Читать книжку">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9.8 4.6 6.6 4.2 3.4 5v13.2c3.2-.8 6.4-.4 8.6 1.2 2.2-1.6 5.4-2 8.6-1.2V5c-3.2-.8-6.4-.4-8.6 1.2zm0 0v13.2"/></svg>
-    </a>
-    <button type="button" class="mcp-ic" id="mcp-home" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 10v9.5h4.2V14h3.6v5.5H18V10"/></svg>
-    </button>
-    <ol class="mcp-stars" id="mcp-stars"></ol>
-    <div class="mcp-flies" id="mcp-flies" hidden aria-hidden="true"><i></i><span id="mcp-flies-n">0</span></div>
-    <div class="mcp-langs" role="group" aria-label="Language / Sprache / Язык">
+  <div class="mc-paw" id="mc-paw" aria-hidden="true"><i class="mc-paw-ring"></i><svg viewBox="0 0 40 40"><path d="M20 19c5 0 9.4 4.6 9.4 9.2 0 3.6-3 5.3-5.4 4.5-2.5-.9-5.5-.9-8 0-2.4.8-5.4-.9-5.4-4.5C10.6 23.6 15 19 20 19z"/><ellipse cx="8.6" cy="17.5" rx="3.2" ry="4.3" transform="rotate(-24 8.6 17.5)"/><ellipse cx="15.3" cy="10.6" rx="3.3" ry="4.7" transform="rotate(-8 15.3 10.6)"/><ellipse cx="24.7" cy="10.6" rx="3.3" ry="4.7" transform="rotate(8 24.7 10.6)"/><ellipse cx="31.4" cy="17.5" rx="3.2" ry="4.3" transform="rotate(24 31.4 17.5)"/></svg></div>
+
+  <nav class="mc-top">
+    <a class="mc-ic" id="mc-back" href="/books/magic-cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9.8 4.6 6.6 4.2 3.4 5v13.2c3.2-.8 6.4-.4 8.6 1.2 2.2-1.6 5.4-2 8.6-1.2V5c-3.2-.8-6.4-.4-8.6 1.2zm0 0v13.2"/></svg></a>
+    <button type="button" class="mc-ic" id="mc-home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 10v9.5h4.2V14h3.6v5.5H18V10"/></svg></button>
+    <span class="mc-gap"></span>
+    <div class="mc-langs" role="group" aria-label="Language / Sprache / Язык">
       <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English" lang="en">EN</button>
       <button type="button" data-set-lang="de" aria-pressed="false" aria-label="Deutsch" lang="de">DE</button>
       <button type="button" data-set-lang="ru" aria-pressed="false" aria-label="Русский" lang="ru">RU</button>
     </div>
-    <button type="button" class="mcp-ic" id="mcp-full" hidden aria-label="Full screen · Vollbild · На весь экран" title="Full screen · Vollbild · На весь экран">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></svg>
-    </button>
-    <button type="button" class="mcp-ic" id="mcp-sound" aria-pressed="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l9.5-2v11.3"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1"/><ellipse cx="16.1" cy="15.6" rx="2.6" ry="2.1"/><path class="mcp-mute" d="M4 4l16 16"/></svg>
-    </button>
+    <button type="button" class="mc-ic" id="mc-full" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></svg></button>
+    <button type="button" class="mc-ic" id="mc-sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l9.5-2v11.3"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1"/><ellipse cx="16.1" cy="15.6" rx="2.6" ry="2.1"/><path class="mc-mute" d="M4 4l16 16"/></svg></button>
   </nav>
 
-  <button type="button" class="mcp-auto" id="mcp-auto" aria-pressed="false" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="mcp-auto-play" d="M9 6.6v10.8l8.6-5.4z"/><path class="mcp-auto-pause" d="M8.6 6.8v10.4M15.4 6.8v10.4"/></svg>
-  </button>
-  <div class="mcp-hint" id="mcp-hint" role="status"></div>
-  <div class="mcp-caption" id="mcp-caption" hidden>
-    <div class="mcp-paper" id="mcp-paper" aria-live="polite"><p id="mcp-text"></p><span class="mcp-more" id="mcp-more" aria-hidden="true"></span></div>
-    <button type="button" class="mcp-speak" id="mcp-speak" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.4L12 5.8v12.4L7.4 14.4H4z"/><path class="mcp-wave" d="M15.2 9.2c1.5 1.6 1.5 4 0 5.6"/><path class="mcp-wave" d="M17.9 6.8c2.9 3 2.9 7.4 0 10.4"/></svg>
-    </button>
+  <div class="mc-hint" id="mc-hint" role="status"></div>
+  <div class="mc-caption" id="mc-caption" hidden>
+    <div class="mc-paper" id="mc-paper" aria-live="polite"><p id="mc-text"></p></div>
+    <button type="button" class="mc-speak" id="mc-speak" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.4L12 5.8v12.4L7.4 14.4H4z"/><path class="mc-wave" d="M15.2 9.2c1.5 1.6 1.5 4 0 5.6"/><path class="mc-wave" d="M17.9 6.8c2.9 3 2.9 7.4 0 10.4"/></svg></button>
   </div>
+  <button type="button" class="mc-auto" id="mc-auto" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mc-auto-play" d="M9 6.6v10.8l8.6-5.4z"/><path class="mc-auto-pause" d="M8.6 6.8v10.4M15.4 6.8v10.4"/></svg></button>
 
-  <div class="mcp-title" id="mcp-title" hidden>
-    <h1>{% for l in book.langs %}<span lang="{{ l }}">{{ book.meta.title[l] }}</span>{% endfor %}</h1>
-    <p class="mcp-byline">{% for l in book.langs %}{% assign parts = book.meta.byline[l] | split: " · " %}<span lang="{{ l }}">{% for part in parts %}<span class="mcp-byline-part">{{ part }}</span>{% endfor %}</span>{% endfor %}</p>
-    <div class="mcp-actions">
-      <button type="button" class="mcp-btn" id="mcp-resume" hidden>
-        <span lang="en">Continue</span><span lang="de">Weiter</span><span lang="ru">Продолжить</span>
-      </button>
-      <button type="button" class="mcp-btn" id="mcp-begin">
-        <span class="mcp-lbl-begin"><span lang="en">Begin</span><span lang="de">Los geht’s</span><span lang="ru">Начать</span></span>
-        <span class="mcp-lbl-restart"><span lang="en">Start over</span><span lang="de">Von vorn</span><span lang="ru">Сначала</span></span>
-      </button>
-    </div>
-    <button type="button" class="mcp-watch" id="mcp-watch">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.3v7.4l6-3.7z"/></svg>
-      <span lang="en">or simply watch the story</span><span lang="de">oder einfach zuschauen</span><span lang="ru">или просто посмотреть сказку</span>
-    </button>
-    <button type="button" class="mcp-watch mcp-readme" id="mcp-readme" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6h3.4L12 5.8v12.4L7.4 14.4H4z"/><path class="mcp-wave" d="M15.2 9.2c1.5 1.6 1.5 4 0 5.6"/><path class="mcp-wave" d="M17.9 6.8c2.9 3 2.9 7.4 0 10.4"/></svg>
-      <span lang="en">read it to me</span><span lang="de">lies es mir vor</span><span lang="ru">почитай мне вслух</span>
-    </button>
-    <p class="mcp-intro" id="mcp-intro">
-      <span lang="en">A bedtime story to play. Touch, hold and drag — the cats will show you how.</span>
-      <span lang="de">Eine Gutenachtgeschichte zum Spielen. Tippen, halten, ziehen — die Katzen zeigen dir, wie.</span>
-      <span lang="ru">Сказка на ночь, в которую можно играть. Нажимай, держи, тяни — коты покажут как.</span>
-    </p>
-    <p class="mcp-intro" id="mcp-replay" hidden>
-      <span lang="en">Every lit window is a tale you have already played. Touch one to play it again.</span>
-      <span lang="de">Jedes helle Fenster ist ein Märchen, das du schon gespielt hast. Tippe eins an, um es noch einmal zu spielen.</span>
-      <span lang="ru">Каждое светлое окошко — уже сыгранная сказка. Нажми на любое, чтобы сыграть её ещё раз.</span>
-    </p>
-  </div>
-
-  <div class="mcp-end" id="mcp-end" hidden>
-    <div class="mcp-end-card" role="dialog" aria-modal="true" aria-labelledby="mcp-end-h">
-      <h2 id="mcp-end-h"><span lang="en">Good night</span><span lang="de">Gute Nacht</span><span lang="ru">Спокойной ночи</span></h2>
-      <p><span lang="en">All the tales are delivered.</span><span lang="de">Alle Märchen sind ausgetragen.</span><span lang="ru">Все сказки разнесены.</span></p>
-      <p class="mcp-end-tree" id="mcp-end-tree" hidden><span lang="en">And your tree has taken root in town — go and see.</span><span lang="de">Und dein Baum ist in der Stadt angewachsen — schau ihn dir an.</span><span lang="ru">А твоё дерево прижилось в городе — загляни к нему.</span></p>
-      <div class="mcp-actions">
-        <a class="mcp-btn" href="/books/magic-cats"><span lang="en">Read the book</span><span lang="de">Das Buch lesen</span><span lang="ru">Читать книжку</span></a>
-        <button type="button" class="mcp-btn mcp-ghost" id="mcp-again"><span lang="en">Play again</span><span lang="de">Noch einmal</span><span lang="ru">Ещё раз</span></button>
+  <section class="mc-title" id="mc-title" hidden>
+    <div class="mc-title-in">
+      <h1>{% for l in book.langs %}<span lang="{{ l }}">{{ book.meta.title[l] }}</span>{% endfor %}</h1>
+      <p class="mc-byline">{% for l in book.langs %}{% assign parts = book.meta.byline[l] | split: " · " %}<span lang="{{ l }}">{% for part in parts %}<span class="mc-byline-part">{{ part }}</span>{% endfor %}</span>{% endfor %}</p>
+      <div class="mc-actions">
+        <button type="button" class="mc-btn" id="mc-resume" hidden><span lang="en">Go on</span><span lang="de">Weiter</span><span lang="ru">Продолжить</span></button>
+        <button type="button" class="mc-btn" id="mc-begin"><span class="mc-lb1"><span lang="en">Begin</span><span lang="de">Los geht’s</span><span lang="ru">Начать</span></span><span class="mc-lb2"><span lang="en">From the start</span><span lang="de">Von vorn</span><span lang="ru">С начала</span></span></button>
       </div>
+      <button type="button" class="mc-link" id="mc-watch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.3v7.4l6-3.7z"/></svg><span lang="en">or just watch the story</span><span lang="de">oder einfach zuschauen</span><span lang="ru">или просто посмотреть сказку</span></button>
     </div>
-  </div>
+    <p class="mc-tonight"><span class="mc-tonight-k"><span lang="en">Tonight’s tale</span><span lang="de">Das Märchen für heute</span><span lang="ru">Сказка на сегодня</span></span><span id="mc-tonight-title"></span></p>
+    <ol class="mc-lamps" id="mc-lamps"></ol>
+  </section>
 
-  <div class="mcp-fade mcp-on" id="mcp-fade">
-    <div class="mcp-chapter" id="mcp-chapter">
-      <div class="mcp-chapter-dots" id="mcp-chapter-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="mcp-chapter-name" id="mcp-chapter-name"></p>
-      <svg class="mcp-chapter-line" viewBox="0 0 320 40" focusable="false" aria-hidden="true"><path pathLength="1" d="M8 24C36 8 66 34 100 21s56-15 84-3 52 14 78 0c18-10 38-7 38 4 0 9-16 11-20 3-3-7 8-10 11-4"/></svg>
-      <button type="button" class="mcp-btn mcp-ghost mcp-night" id="mcp-night" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.3A9 9 0 0 1 14.5 3.5z"/></svg>
-        <span lang="en">Good night for now</span><span lang="de">Gute Nacht für heute</span><span lang="ru">На сегодня — спокойной ночи</span>
-      </button>
+  <section class="mc-end" id="mc-end" hidden>
+    <div class="mc-end-card" role="dialog" aria-modal="true" aria-labelledby="mc-end-h">
+      <h2 id="mc-end-h"><span lang="en">Good night</span><span lang="de">Gute Nacht</span><span lang="ru">Спокойной ночи</span></h2>
+      <p class="mc-end-k"><span lang="en">The cats have left one more tale on your windowsill. Only its beginning is written down; the rest is yours to tell.</span><span lang="de">Die Katzen haben euch noch ein Märchen aufs Fensterbrett gelegt. Nur der Anfang steht darin; den Rest erzählt ihr selbst.</span><span lang="ru">Коты оставили на вашем подоконнике ещё одну сказку. Записано в ней только начало, а дальше придумывайте сами.</span></p>
+      <h3 id="mc-end-tale"></h3>
+      <p class="mc-end-first" id="mc-end-first"></p>
+      <div class="mc-actions"><button type="button" class="mc-btn" id="mc-again"><span lang="en">Back to the town</span><span lang="de">Zurück in die Stadt</span><span lang="ru">Обратно в город</span></button><a class="mc-btn mc-ghost" href="/books/magic-cats"><span lang="en">Read the book</span><span lang="de">Das Buch lesen</span><span lang="ru">Читать книжку</span></a></div>
     </div>
+  </section>
+
+  <div class="mc-curtain mc-down mc-plain mc-first" id="mc-curtain">
+    <div class="mc-curtain-sheet"><div class="mc-curtain-art" id="mc-curtain-art"></div>
+      <div class="mc-curtain-words"><div class="mc-curtain-dots" id="mc-curtain-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="mc-curtain-name" id="mc-curtain-name"></p>
+        <button type="button" class="mc-btn mc-ghost" id="mc-night" hidden><span lang="en">Good night for now</span><span lang="de">Gute Nacht für heute</span><span lang="ru">На сегодня — спокойной ночи</span></button></div></div>
   </div>
-  <div id="mcp-safe" aria-hidden="true"></div>
-  <noscript>
-    <p class="mcp-noscript"><a href="/books/magic-cats">This game needs JavaScript — read the book instead · Das Spiel braucht JavaScript — lies das Buch · Для игры нужен JavaScript — читайте книжку</a></p>
-  </noscript>
-</div>
-<script id="mcp-story" type="application/json">
+  <div class="mc-fail" id="mc-fail" hidden><p><a href="/books/magic-cats"><span lang="en">This paper town needs a browser with WebGL 2. The book itself reads everywhere: open it here.</span><span lang="de">Diese Papierstadt braucht einen Browser mit WebGL 2. Das Buch selbst lässt sich überall lesen: hier öffnen.</span><span lang="ru">Этому бумажному городу нужен браузер с WebGL 2. А книжку можно читать где угодно: открыть её здесь.</span></a></p></div>
+  <noscript><p class="mc-noscript"><a href="/books/magic-cats">This game needs JavaScript: read the book instead · Das Spiel braucht JavaScript: lies das Buch · Для игры нужен JavaScript: читайте книжку</a></p></noscript>
+</main>
+<script id="mc-story" type="application/json">
 {
   "langs": {{ book.langs | jsonify }},
   "title": {{ book.meta.title | jsonify }},
@@ -166,6 +115,6 @@ image: /img/magic-cats/play-card.jpg
   ]
 }
 </script>
-<script type="module" src="/js/magic-cats/main.js"></script>
+<script type="module" src="/js/magic-cats/play.js"></script>
 </body>
 </html>
